@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="92 341 545 276" role="img" aria-label="NR Tech">
+  
+  <mask id="nr-gap" maskUnits="userSpaceOnUse" x="80" y="330" width="570" height="300">
+    <rect x="80" y="330" width="570" height="300" fill="#fff"/>
+    <path d="M97 612C200 560 330 440 566 408C590 403 610 404 628 412C606 418 578 422 546 430C345 458 205 574 97 612Z" fill="#000" stroke="#000" stroke-width="18" stroke-linejoin="round"/>
+  </mask>
+  <g mask="url(#nr-gap)" fill="#0C2A5C">
+    <path d="M150 566V380Q150 346 184 346Q201 346 214 357L372 491V562L207 424V566Z"/>
+    <path d="M345 346H528C588 346 624 382 624 424C624 466 588 502 528 502H400V566H345ZM400 394V454H524C552 454 570 442 570 424C570 406 552 394 524 394Z" fill-rule="evenodd"/>
+    <path d="M442 496H512L632 594H540Z"/>
+  </g>
+  <path d="M97 612C200 560 330 440 566 408C590 403 610 404 628 412C606 418 578 422 546 430C345 458 205 574 97 612Z" fill="#1769D6"/>
+</svg>

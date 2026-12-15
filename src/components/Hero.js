@@ -1,114 +1,99 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, PlayCircle } from "lucide-react";
+import { Phone, ArrowRight, Check } from "lucide-react";
 import { useI18n } from "@/lib/i18n-context";
-import WifiVisual from "./WifiVisual";
+import { site } from "@/lib/site";
+import { HeroArt } from "./Illustrations";
 
 export default function Hero() {
   const { t } = useI18n();
+  const h = t.hero;
 
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32">
-      {/* background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 grid-bg opacity-60" />
-        <div className="glow-orb bg-brand top-[-100px] left-[-80px] w-[400px] h-[400px]" />
-        <div className="glow-orb bg-orange-500 top-[200px] right-[-120px] w-[450px] h-[450px]" />
-        <div className="glow-orb bg-pink-500 bottom-[-150px] left-[30%] w-[350px] h-[350px] opacity-25" />
-      </div>
+    <section className="relative overflow-hidden">
+      <div className="container-app grid items-center gap-12 pb-14 pt-6 md:pb-16 md:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-20">
+        <div className="lg:col-span-6">
+          <span className="inline-flex items-center gap-2 rounded-full border-2 border-app px-3.5 py-1.5 text-sm font-semibold">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
+              <span className="relative h-2.5 w-2.5 rounded-full bg-lime" />
+            </span>
+            {h.badge}
+          </span>
 
-      <div className="container-app relative">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          {/* left */}
-          <div className="lg:col-span-7 text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-semibold border border-brand/30 text-brand mb-5"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
-              </span>
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>{t.hero.badge}</span>
-            </motion.div>
+          {/* Each phrase stays on one line; lines only break between phrases */}
+          <h1 className="mt-6 text-[2.1rem] font-extrabold leading-[1.3] sm:text-5xl md:text-[3.4rem] lg:text-[3.1rem] xl:text-[3.9rem]">
+            <span className="block">
+              <span className="whitespace-nowrap">{h.line1}</span> <span className="marker whitespace-nowrap">{h.line1Accent}</span>
+            </span>
+            <span className="block">
+              <span className="whitespace-nowrap">{h.line2}</span> <span className="marker whitespace-nowrap">{h.line2Accent}</span>
+            </span>
+          </h1>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.05 }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.3]"
-            >
-              <span className="block text-app pb-1">{t.hero.title1}</span>
-              <span className="block gradient-text pb-2">{t.hero.title2}</span>
-              <span className="block text-app text-2xl sm:text-3xl md:text-4xl lg:text-5xl mt-3 font-bold pb-1">
-                {t.hero.title3}
-              </span>
-            </motion.h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">{h.sub}</p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="mt-6 text-base sm:text-lg text-soft max-w-xl mx-auto lg:mx-0"
-            >
-              {t.hero.sub}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
-              className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start"
-            >
-              <Link href="/contact" className="btn-primary text-base group">
-                {t.hero.cta1}
-                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link href="/packages" className="btn-outline text-base group">
-                <PlayCircle className="h-5 w-5" />
-                {t.hero.cta2}
-              </Link>
-            </motion.div>
-
-            {/* Stats strip */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3"
-            >
-              <Stat label={t.hero.stat1} sub={t.hero.stat1Label} />
-              <Stat label={t.hero.stat2} sub={t.hero.stat2Label} />
-              <Stat label={t.hero.stat3} sub={t.hero.stat3Label} />
-              <Stat label={t.hero.stat4} sub={t.hero.stat4Label} />
-            </motion.div>
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+            <a href={`tel:${site.calls[0].tel}`} className="btn-primary !px-3 !py-3.5 text-[15px] sm:!px-7 sm:text-base">
+              <Phone className="h-5 w-5" />
+              <span className="sm:hidden">{t.callNow}</span>
+              <span className="hidden sm:inline">{h.cta1}</span>
+            </a>
+            <Link href="/packages" className="btn-outline group !px-3 !py-3.5 text-[15px] sm:!px-7 sm:text-base">
+              {h.cta2}
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
 
-          {/* right visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-5"
-          >
-            <WifiVisual />
-          </motion.div>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] font-semibold">
+            {h.chips.map((c) => (
+              <li key={c} className="flex items-center gap-2">
+                <span className="grid h-5 w-5 place-items-center rounded-md bg-lime text-ink">
+                  <Check className="h-3.5 w-3.5" strokeWidth={3.5} />
+                </span>
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="relative lg:col-span-6">
+          <div className="relative overflow-hidden rounded-[28px] border-2 border-ink bg-lime p-3 shadow-hard-ink dark:border-lime dark:shadow-hard-brand sm:p-5">
+            <div className="stripes-ink absolute inset-0 opacity-50" />
+            <HeroArt className="relative w-full" />
+          </div>
+
+          <div className="absolute -left-2 top-5 -rotate-6 rounded-2xl border-2 border-ink bg-brand px-4 py-2.5 text-white shadow-hard-ink sm:-left-6 sm:top-8">
+            <div className="text-xs font-bold opacity-90">{h.priceFrom}</div>
+            <div className="num-display text-5xl font-extrabold leading-none">500</div>
+            <div className="text-xs font-bold opacity-90">{h.priceFromUnit}</div>
+          </div>
+
+          <div className="absolute -bottom-5 right-3 rotate-3 rounded-2xl border-2 border-ink bg-white px-4 py-2 text-ink shadow-hard-ink sm:right-6">
+            {h.speedPre && <span className="mr-1.5 text-sm font-bold">{h.speedPre}</span>}
+            <span className="num-display text-4xl font-extrabold leading-none">150</span>
+            <span className="num-display ml-1 text-xl font-bold">Mbps</span>
+            {h.speedPost && <span className="ml-1.5 text-sm font-bold">{h.speedPost}</span>}
+          </div>
+        </div>
+      </div>
+
+      <div className="border-y-2 border-app">
+        <div className="container-app grid grid-cols-2 md:grid-cols-4">
+          {h.stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`border-app px-4 py-6 md:px-6 ${i % 2 === 0 ? "border-r-2" : ""} ${i < 2 ? "border-b-2 md:border-b-0" : ""} ${
+                i !== 3 ? "md:border-r-2" : ""
+              } ${i === 0 ? "md:pl-0" : ""}`}
+            >
+              <div className="font-display text-4xl font-bold leading-none md:text-5xl">{s.value}</div>
+              <div className="mt-2 text-sm font-medium text-soft">{s.label}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
-  );
-}
-
-function Stat({ label, sub }) {
-  return (
-    <div className="rounded-2xl glass border border-app px-4 py-3 text-left">
-      <div className="text-xl sm:text-2xl font-extrabold text-brand num-en">{label}</div>
-      <div className="text-xs text-soft mt-0.5">{sub}</div>
-    </div>
   );
 }

@@ -1,20 +1,29 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X, Phone, Mail, UserRound } from "lucide-react";
 import { useI18n } from "@/lib/i18n-context";
-import ThemeToggle from "./ThemeToggle";
+import { site, waLink } from "@/lib/site";
 import LangToggle from "./LangToggle";
+import ThemeToggle from "./ThemeToggle";
+import { Logo, WhatsAppIcon } from "./icons";
+
+const links = [
+  { href: "/", key: "home" },
+  { href: "/packages", key: "packages" },
+  { href: "/services", key: "services" },
+  { href: "/contact", key: "contact" },
+];
 
 export default function Header() {
-  const pathname = usePathname();
   const { t } = useI18n();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -22,167 +31,102 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
-  const links = [
-    { href: "/", label: t.nav.home },
-    { href: "/packages", label: t.nav.packages },
-    { href: "/services", label: t.nav.services },
-    { href: "/contact", label: t.nav.contact },
-  ];
-
-  const isActive = (href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-
   return (
-    <>
-      <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
-          scrolled ? "glass shadow-soft" : "bg-app/80 backdrop-blur-md"
-        }`}
-      >
-        <div className="container-app">
-          <div className="flex h-16 lg:h-20 items-center justify-between gap-4">
-            <Link href="/" className="flex items-center gap-2 shrink-0">
-              <Image
-                src="/logo.svg"
-                alt="NR Tech Wifi Zone"
-                width={140}
-                height={40}
-                priority
-                className="h-8 w-auto lg:h-10 dark:invert-0"
-              />
-            </Link>
+    <header
+      className={`sticky top-0 z-40 border-b-2 transition-colors ${
+        scrolled || open ? "border-app bg-[rgb(var(--bg)/0.92)] backdrop-blur" : "border-transparent bg-app"
+      }`}
+    >
+      <div className="container-app flex h-[60px] items-center justify-between gap-3 md:h-[72px]">
+        <Link href="/" aria-label="NR Tech Wifi Zone" className="shrink-0">
+          <Logo className="h-8 md:h-10" />
+        </Link>
 
-            <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden items-center gap-1 lg:flex">
+          {links.map((l) => {
+            const active = pathname === l.href;
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`relative px-4 py-2 font-semibold transition ${active ? "text-app" : "text-soft hover:text-app"}`}
+              >
+                {t.nav[l.key]}
+                {active && <span className="absolute inset-x-4 -bottom-[1px] h-1 rounded-full bg-lime" />}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <LangToggle />
+          <ThemeToggle />
+          <a href={site.selfCare} target="_blank" rel="noopener noreferrer" className="btn-outline hidden !px-4 !py-2 text-sm xl:inline-flex">
+            <UserRound className="h-4 w-4" />
+            {t.selfCare}
+          </a>
+          <a href={`tel:${site.calls[0].tel}`} className="btn-primary hidden !px-4 !py-2 text-sm sm:inline-flex">
+            <Phone className="h-4 w-4" />
+            {t.callNow}
+          </a>
+          <a
+            href={site.selfCare}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t.selfCare}
+            className="grid h-10 w-10 place-items-center rounded-lg border-2 border-app md:hidden"
+          >
+            <UserRound className="h-[18px] w-[18px]" />
+          </a>
+          <button
+            type="button"
+            aria-label="Menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="hidden h-10 w-10 place-items-center rounded-lg border-2 border-app md:grid lg:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div className="hidden border-t-2 border-app bg-app md:block lg:hidden">
+          <div className="container-app py-4">
+            <nav className="grid gap-1">
               {links.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`relative px-4 py-2 text-sm font-semibold rounded-full transition-all ${
-                    isActive(l.href)
-                      ? "text-brand"
-                      : "text-app hover:text-brand"
-                  }`}
+                  className={`rounded-xl px-4 py-3 text-lg font-bold ${pathname === l.href ? "bg-lime text-ink" : "hover:surface-2"}`}
                 >
-                  {l.label}
-                  {isActive(l.href) && (
-                    <span className="absolute inset-x-4 -bottom-0.5 h-0.5 bg-brand rounded-full" />
-                  )}
+                  {t.nav[l.key]}
                 </Link>
               ))}
             </nav>
-
-            <div className="flex items-center gap-2">
-              <LangToggle className="hidden sm:inline-flex" />
-              <ThemeToggle />
-              <Link
-                href="http://103.110.217.214/"
-                target="_blank"
-                className="hidden sm:inline-flex btn-primary !py-2 !px-5 !text-sm"
-              >
+            <div className="mt-4 grid gap-2 border-t-2 border-app pt-4 text-sm">
+              {site.calls.map((c) => (
+                <a key={c.tel} href={`tel:${c.tel}`} className="flex items-center gap-3 rounded-lg px-4 py-2.5 hover:surface-2">
+                  <Phone className="h-4 w-4 text-brand" />
+                  <span className="num-en font-semibold">{c.display}</span>
+                </a>
+              ))}
+              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg px-4 py-2.5 hover:surface-2">
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                <span className="num-en font-semibold">{site.whatsapp.display}</span>
+              </a>
+              <a href={`mailto:${site.email}`} className="flex items-center gap-3 rounded-lg px-4 py-2.5 hover:surface-2">
+                <Mail className="h-4 w-4 text-brand" />
+                <span className="num-en font-semibold">{site.email}</span>
+              </a>
+              <a href={site.selfCare} target="_blank" rel="noopener noreferrer" className="btn-outline mt-2 w-full">
+                <UserRound className="h-4 w-4" />
                 {t.selfCare}
-              </Link>
-              <button
-                type="button"
-                onClick={() => setOpen(true)}
-                aria-label="Open menu"
-                className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full surface border border-app text-app hover:text-brand hover:border-brand transition"
-              >
-                <Menu className="h-5 w-5" />
-              </button>
+              </a>
             </div>
           </div>
         </div>
-      </header>
-
-      {/* Mobile sheet */}
-      <div
-        className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-300 ${
-          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-      >
-        <div
-          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-          onClick={() => setOpen(false)}
-        />
-        <aside
-          className={`absolute right-0 top-0 h-full w-[88%] max-w-sm surface flex flex-col transition-transform duration-300 ${
-            open ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          <div className="flex items-center justify-between p-5 border-b border-app">
-            <Image src="/logo.svg" alt="NR Tech" width={110} height={32} className="h-8 w-auto" />
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-app text-app hover:text-brand hover:border-brand transition"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-
-          <nav className="flex-1 overflow-y-auto p-5">
-            <ul className="flex flex-col gap-1">
-              {links.map((l, i) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-semibold transition-all ${
-                      isActive(l.href)
-                        ? "bg-brand text-white shadow-glow"
-                        : "text-app hover:bg-brand-soft hover:text-brand"
-                    }`}
-                    style={{ animationDelay: `${i * 60}ms` }}
-                  >
-                    <span>{l.label}</span>
-                    <ChevronRight className="h-4 w-4 opacity-60" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 flex items-center gap-3">
-              <LangToggle className="flex-1 !justify-center !h-11" />
-            </div>
-
-            <Link
-              href="http://103.110.217.214/"
-              target="_blank"
-              className="btn-primary w-full mt-4 !py-3.5"
-            >
-              {t.selfCare}
-            </Link>
-          </nav>
-
-          <div className="p-5 border-t border-app">
-            <p className="text-xs text-soft mb-3">{t.tagline}</p>
-            <div className="space-y-2 text-sm">
-              <a href="tel:01901640268" className="flex items-center gap-2 text-app hover:text-brand">
-                <span className="num-en">📞 01901-640268</span>
-              </a>
-              <a href="tel:01901640267" className="flex items-center gap-2 text-app hover:text-brand">
-                <span className="num-en">📞 01901-640267</span>
-              </a>
-              <a href="https://wa.me/8801811813192" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-app hover:text-brand">
-                <span className="num-en">💬 01811-813192 (WhatsApp)</span>
-              </a>
-              <a href="mailto:nrtechbd2024@gmail.com" className="flex items-center gap-2 text-app hover:text-brand">
-                <span className="num-en">✉️ nrtechbd2024@gmail.com</span>
-              </a>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </>
+      )}
+    </header>
   );
 }

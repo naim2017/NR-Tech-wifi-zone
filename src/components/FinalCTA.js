@@ -1,56 +1,37 @@
 "use client";
 
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { useI18n } from "@/lib/i18n-context";
+import { site, waLink } from "@/lib/site";
+import { RouterArt } from "./Illustrations";
+import { WhatsAppIcon } from "./icons";
 
 export default function FinalCTA() {
   const { t } = useI18n();
 
   return (
-    <section className="section">
+    <section className="pb-12 pt-6 md:pb-20">
       <div className="container-app">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand via-brand-600 to-orange-500 p-8 md:p-14 text-white text-center shadow-glow-lg"
-        >
-          {/* animated grid */}
-          <div
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)",
-              backgroundSize: "40px 40px",
-            }}
-          />
-          <div className="absolute -top-32 -left-20 w-96 h-96 bg-white/20 rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -right-20 w-96 h-96 bg-yellow-300/30 rounded-full blur-3xl" />
-
-          <div className="relative max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">{t.cta.title}</h2>
-            <p className="mt-4 text-base md:text-lg text-white/90 max-w-xl mx-auto">{t.cta.sub}</p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href="/contact"
-                className="btn bg-white text-brand hover:bg-yellow-300 hover:text-black px-7 py-3.5 text-base font-bold group"
-              >
-                {t.cta.btn}
-                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <a
-                href="tel:01901640268"
-                className="btn border-2 border-white/40 text-white hover:bg-white/10 backdrop-blur-md px-7 py-3.5 text-base font-bold"
-              >
-                <Phone className="h-5 w-5" />
-                <span className="num-en">01901-640268</span>
-              </a>
+        <div className="relative overflow-hidden rounded-3xl border-2 border-ink bg-brand text-white shadow-hard-ink dark:border-brand dark:shadow-hard">
+          <div className="stripes-ink absolute inset-0 opacity-30" />
+          <div className="relative grid items-center gap-8 p-6 md:grid-cols-[1fr_auto] md:p-12">
+            <div>
+              <h2 className="text-3xl font-extrabold md:text-5xl">{t.cta.title}</h2>
+              <p className="mt-3 max-w-xl text-lg text-white/85">{t.cta.sub}</p>
+              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+                <a href={`tel:${site.calls[0].tel}`} className="btn border-2 border-ink bg-white text-ink hover:bg-lime">
+                  <Phone className="h-5 w-5" />
+                  <span className="num-en">{site.calls[0].display}</span>
+                </a>
+                <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn border-2 border-ink bg-ink text-white hover:bg-black">
+                  <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
+                  {t.cta.whatsapp}
+                </a>
+              </div>
             </div>
+            <RouterArt className="hidden w-60 md:block" />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

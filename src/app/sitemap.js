@@ -1,5 +1,5 @@
 export default function sitemap() {
-  const base = "http://nrtechbd.net";
+  const base = "https://nrtechbd.net";
   const lastModified = new Date();
   return [
     { url: `${base}/`, lastModified, changeFrequency: "weekly", priority: 1 },

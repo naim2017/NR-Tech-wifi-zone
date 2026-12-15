@@ -1,20 +1,24 @@
 import Hero from "@/components/Hero";
-import FeaturesGrid from "@/components/FeaturesGrid";
-import RegisterSteps from "@/components/RegisterSteps";
+import AreaTicker from "@/components/AreaTicker";
+import HomePackages from "@/components/HomePackages";
 import WhyUs from "@/components/WhyUs";
-import AboutSection from "@/components/AboutSection";
-import CoverageStrip from "@/components/CoverageStrip";
+import RegisterSteps from "@/components/RegisterSteps";
+import BkashPay from "@/components/BkashPay";
+import Coverage from "@/components/Coverage";
+import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 
-export default function HomePage() {
+export default function Home() {
   return (
     <>
       <Hero />
-      <FeaturesGrid />
+      <AreaTicker />
+      <HomePackages />
       <WhyUs />
       <RegisterSteps />
-      <AboutSection />
-      <CoverageStrip />
+      <BkashPay />
+      <Coverage />
+      <FAQ />
       <FinalCTA />
     </>
   );

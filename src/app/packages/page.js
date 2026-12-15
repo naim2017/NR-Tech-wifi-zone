@@ -1,21 +1,21 @@
-"use client";
-
 import PageHero from "@/components/PageHero";
 import PackagesView from "@/components/PackagesView";
+import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
-import { useI18n } from "@/lib/i18n-context";
+
+export const metadata = {
+  title: "প্যাকেজ ও দাম",
+  description: "মাসিক প্যাকেজ ৫০০ টাকায় ৩৫ Mbps থেকে ১২০০ টাকায় ১৫০ Mbps। হটস্পট ১৫ টাকা থেকে। সব প্যাকেজে আনলিমিটেড ডেটা আর BDIX।",
+};
 
 export default function PackagesPage() {
-  const { t } = useI18n();
   return (
     <>
-      <PageHero
-        title={t.packages.title}
-        accent={t.packages.titleAccent}
-        sub={t.packages.sub}
-        badge={t.nav.packages}
-      />
-      <PackagesView />
+      <PageHero k="packagesPage" art="speed" />
+      <div className="pt-10">
+        <PackagesView />
+      </div>
+      <FAQ />
       <FinalCTA />
     </>
   );

@@ -10,76 +10,74 @@ export default {
         sm: "1.5rem",
         lg: "2rem",
       },
-      screens: {
-        sm: "640px",
-        md: "768px",
-        lg: "1024px",
-        xl: "1200px",
-        "2xl": "1320px",
-      },
     },
     extend: {
       colors: {
+        // NR logo blue (navy 900 = logo navy)
         brand: {
-          DEFAULT: "#F53838",
-          50: "#FFF1F1",
-          100: "#FFE0E0",
-          200: "#FFC2C2",
-          300: "#FF9595",
-          400: "#FF5F5F",
-          500: "#F53838",
-          600: "#E11616",
-          700: "#BD0F0F",
-          800: "#9C1010",
-          900: "#811414",
+          DEFAULT: "#1769D6",
+          50: "#EEF5FF",
+          100: "#D9E8FF",
+          200: "#B5D2FF",
+          300: "#84B4FB",
+          400: "#4C9AFF",
+          500: "#1769D6",
+          600: "#1258B8",
+          700: "#0F4794",
+          800: "#0D3770",
+          900: "#0C2A5C",
         },
+        // electric lime highlight
+        lime: {
+          DEFAULT: "#C6F432",
+          300: "#DDFA80",
+          400: "#D1F75A",
+          500: "#C6F432",
+          600: "#9BC41A",
+          700: "#6F8E0E",
+          800: "#4D6B00",
+        },
+        // deep navy used for "ink" panels in both themes
+        ink: {
+          DEFAULT: "#0A1730",
+          800: "#0F1F3D",
+          700: "#16294C",
+          600: "#20365F",
+        },
+        bkash: "#E2136E",
       },
       fontFamily: {
         sans: ["var(--font-jakarta)", "var(--font-hind)", "sans-serif"],
         bn: ["var(--font-hind)", "sans-serif"],
         en: ["var(--font-jakarta)", "sans-serif"],
+        display: ["var(--font-anek)", "var(--font-hind)", "sans-serif"],
+        cond: ["var(--font-barlow)", "var(--font-jakarta)", "sans-serif"],
       },
       boxShadow: {
-        glow: "0 0 40px -10px rgba(245, 56, 56, 0.55)",
-        "glow-lg": "0 0 80px -15px rgba(245, 56, 56, 0.65)",
-        soft: "0 10px 30px -12px rgba(0, 0, 0, 0.15)",
+        soft: "0 12px 30px -14px rgba(0, 0, 0, 0.25)",
+        hard: "6px 6px 0 0 #C6F432",
+        "hard-brand": "6px 6px 0 0 #1769D6",
+        "hard-ink": "6px 6px 0 0 #0A1730",
       },
       animation: {
-        "gradient-x": "gradient-x 8s ease infinite",
-        float: "float 6s ease-in-out infinite",
-        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "spin-slow": "spin 12s linear infinite",
-        marquee: "marquee 40s linear infinite",
-        "fade-up": "fade-up 0.6s ease-out forwards",
-        shine: "shine 2.5s linear infinite",
+        marquee: "marquee 32s linear infinite",
+        blink: "blink 1.6s steps(2, start) infinite",
+        "wave-1": "wave 2.4s ease-in-out infinite",
+        "wave-2": "wave 2.4s ease-in-out 0.25s infinite",
+        "wave-3": "wave 2.4s ease-in-out 0.5s infinite",
       },
       keyframes: {
-        "gradient-x": {
-          "0%, 100%": { "background-position": "0% 50%" },
-          "50%": { "background-position": "100% 50%" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-14px)" },
-        },
         marquee: {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
         },
-        "fade-up": {
-          "0%": { opacity: 0, transform: "translateY(20px)" },
-          "100%": { opacity: 1, transform: "translateY(0)" },
+        blink: {
+          to: { visibility: "hidden" },
         },
-        shine: {
-          "0%": { "background-position": "200% center" },
-          "100%": { "background-position": "-200% center" },
+        wave: {
+          "0%, 100%": { opacity: 0.25 },
+          "50%": { opacity: 1 },
         },
-      },
-      backgroundImage: {
-        "grid-light":
-          "linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px)",
-        "grid-dark":
-          "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)",
       },
     },
   },
