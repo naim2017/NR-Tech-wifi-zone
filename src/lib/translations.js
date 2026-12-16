@@ -111,7 +111,7 @@ export const translations = {
       steps: [
         "বিকাশ অ্যাপ খুলে “পেমেন্ট” এ যান",
         "উপরের মার্চেন্ট নাম্বারটা দিন",
-        "আপনার প্যাকেজের টাকা লিখে পিন দিয়ে কনফার্ম করুন",
+        "আপনার প্যাকেজের টাকা আর রেফারেন্সে নিজের আইডি লিখে কনফার্ম করুন",
         "পেমেন্টের স্ক্রিনশট আমাদের WhatsApp-এ পাঠিয়ে দিন",
       ],
       other: "নগদ, রকেট বা ক্যাশে দিতে চাইলে কল দিয়ে জেনে নিন।",
@@ -360,7 +360,7 @@ export const translations = {
       steps: [
         "Open the bKash app and tap “Payment”",
         "Enter the merchant number above",
-        "Enter your package amount and confirm with your PIN",
+        "Enter your package amount, add your own ID as the reference, and confirm",
         "Send the payment screenshot to our WhatsApp",
       ],
       other: "Want to pay by Nagad, Rocket or cash? Call us and we'll tell you how.",
