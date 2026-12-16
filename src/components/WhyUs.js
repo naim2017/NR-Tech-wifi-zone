@@ -1,9 +1,9 @@
 "use client";
 
-import { Gamepad2, Server, Cable, Moon, ReceiptText, Clock3 } from "lucide-react";
+import { Gamepad2, Server, Cable, Moon, PhoneCall, Clock3 } from "lucide-react";
 import { useI18n } from "@/lib/i18n-context";
 
-const icons = [Gamepad2, Server, Cable, Moon, ReceiptText, Clock3];
+const icons = [Gamepad2, Server, Cable, Moon, PhoneCall, Clock3];
 
 export default function WhyUs() {
   const { t } = useI18n();

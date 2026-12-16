@@ -5,6 +5,7 @@ import { ArrowRight, Infinity as InfinityIcon, Server, Headphones, Tv, HardDrive
 import { useI18n } from "@/lib/i18n-context";
 import { MAX_SPEED, MAX_DAYS } from "@/lib/packages-data";
 import { waLink, num } from "@/lib/site";
+import { PackageArt } from "./Illustrations";
 
 const perkIcons = {
   unlimited: InfinityIcon,
@@ -33,6 +34,7 @@ export default function PackageCard({ pkg, kind = "home", index = 0 }) {
         soft: "text-white/60",
         line: "border-white/10",
         empty: "bg-white/10",
+        art: "text-lime opacity-30",
         perkIcon: "text-lime",
         btn: "btn-lime w-full",
       }
@@ -41,6 +43,7 @@ export default function PackageCard({ pkg, kind = "home", index = 0 }) {
         soft: "text-soft",
         line: "border-app",
         empty: "bg-[rgb(var(--border))]",
+        art: "text-brand opacity-20 dark:opacity-30",
         perkIcon: "text-accent",
         btn: "btn-outline w-full hover:!bg-ink hover:!text-white hover:!border-ink dark:hover:!bg-lime dark:hover:!text-ink dark:hover:!border-lime",
       };
@@ -51,8 +54,10 @@ export default function PackageCard({ pkg, kind = "home", index = 0 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: (index % 3) * 0.06 }}
-      className={`relative flex h-full flex-col rounded-2xl border-2 p-6 transition duration-200 ${tone.card}`}
+      className={`relative isolate flex h-full flex-col rounded-2xl border-2 p-6 transition duration-200 ${tone.card}`}
     >
+      <PackageArt id={pkg.id} className={`pointer-events-none absolute right-4 top-12 -z-10 w-[108px] ${tone.art}`} />
+
       {/* Top row: plan name + badge */}
       <div className="flex items-center justify-between gap-3">
         <span className={`text-sm font-bold uppercase tracking-[0.12em] ${tone.soft}`}>{name}</span>

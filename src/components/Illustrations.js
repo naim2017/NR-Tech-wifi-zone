@@ -366,3 +366,85 @@ export function CoverageArt({ className = "" }) {
     </svg>
   );
 }
+
+/* Minimal line drawings that sit faintly behind each package card.
+   One per home plan, showing what that speed is for; hotspot plans use the phone. */
+const signal = (cx, cy, radii) => (
+  <>
+    <circle cx={cx} cy={cy} r="2.5" fill="currentColor" stroke="none" />
+    {radii.map((r) => {
+      const d = Math.round(r * 0.707 * 10) / 10;
+      return <path key={r} d={`M${cx - d} ${cy - d} A${r} ${r} 0 0 1 ${cx + d} ${cy - d}`} />;
+    })}
+  </>
+);
+
+const PACKAGE_ART = {
+  phone: (
+    <>
+      {signal(60, 24, [7, 14, 21])}
+      <rect x="43" y="33" width="34" height="60" rx="8" />
+      <path d="M54 85h12" />
+    </>
+  ),
+  laptop: (
+    <>
+      {signal(60, 26, [7, 14, 21])}
+      <rect x="28" y="36" width="64" height="44" rx="5" />
+      <path d="M14 86h92l-6 6H20z" />
+    </>
+  ),
+  tv: (
+    <>
+      {signal(60, 23, [6, 12, 18])}
+      <rect x="18" y="32" width="84" height="52" rx="6" />
+      <path d="M53 48l18 10-18 10zM60 84v8M46 93h28" />
+    </>
+  ),
+  gamepad: (
+    <>
+      {signal(60, 32, [7, 14, 21])}
+      <path d="M36 46h48c12 0 20 14 22 30 1 10-3 16-10 16-8 0-12-13-20-13H44c-8 0-12 13-20 13-7 0-11-6-10-16 2-16 10-30 22-30z" />
+      <path d="M39 57v14M32 64h14" />
+      <circle cx="79" cy="60" r="3.5" />
+      <circle cx="87" cy="69" r="3.5" />
+    </>
+  ),
+  devices: (
+    <>
+      {signal(60, 23, [6, 12, 18])}
+      <rect x="10" y="32" width="72" height="48" rx="5" />
+      <path d="M46 80v11M32 93h28" />
+      <rect x="88" y="48" width="24" height="45" rx="6" />
+      <path d="M96 86h8" />
+    </>
+  ),
+  rocket: (
+    <>
+      <path d="M60 4c15 11 21 30 17 62H43C39 34 45 15 60 4z" />
+      <circle cx="60" cy="34" r="8" />
+      <path d="M42 48L28 66v14l16-10M78 48l14 18v14L76 70" />
+      <path d="M51 72c0 10 9 17 9 22 0-5 9-12 9-22" />
+      <path d="M16 24v20M104 30v16M14 56v8" />
+    </>
+  ),
+};
+
+const PLAN_ART = { p1: "phone", p2: "laptop", p3: "tv", p4: "gamepad", p5: "devices", p6: "rocket" };
+
+export function PackageArt({ id, className = "" }) {
+  return (
+    <svg
+      viewBox="0 0 120 96"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {PACKAGE_ART[PLAN_ART[id] || "phone"]}
+    </svg>
+  );
+}

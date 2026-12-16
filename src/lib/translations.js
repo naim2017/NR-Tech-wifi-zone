@@ -76,8 +76,8 @@ export const translations = {
       sub: "লম্বা কথা না বলে ছোট করে বলি।",
       items: [
         {
-          title: "গেমে কম পিং",
-          desc: "ফ্রি ফায়ার, পাবজি, ভ্যালোরেন্ট সব খেলুন নিশ্চিন্তে। পিং কম থাকে, তাই ম্যাচের মাঝে ঝামেলা হয় না।",
+          title: "গেমে বাফারিং নেই",
+          desc: "ফ্রি ফায়ার, পাবজি, ভ্যালোরেন্ট সব খেলুন নিশ্চিন্তে। গেম বাফার করে না, তাই ম্যাচের মাঝে ঝামেলা হয় না।",
         },
         {
           title: "BDIX-এ ফুল স্পিড",
@@ -92,8 +92,8 @@ export const translations = {
           desc: "রাত ২টায় লাইনে সমস্যা? কল দিন। আমাদের লোক সবসময় আছে।",
         },
         {
-          title: "লুকানো চার্জ নেই",
-          desc: "প্যাকেজের দাম যা দেখছেন, বিলও তাই আসবে। মাসের মাঝে বাড়তি কোনো টাকা চাওয়া হবে না।",
+          title: "ফ্রি কল মিনিট",
+          desc: "প্রতিটা মাসিক প্যাকেজের সাথে ফ্রি কল মিনিট পাবেন, প্যাকেজভেদে ৫০ থেকে ৩০০ মিনিট।",
         },
         {
           title: "২৪ ঘণ্টায় লাইন",
@@ -325,8 +325,8 @@ export const translations = {
       sub: "The short version.",
       items: [
         {
-          title: "Low ping in games",
-          desc: "Free Fire, PUBG, Valorant: play without worrying. Ping stays low, so matches don't fall apart.",
+          title: "No buffering in games",
+          desc: "Free Fire, PUBG, Valorant: play without worrying. No buffering, so matches don't fall apart.",
         },
         {
           title: "Full speed on BDIX",
@@ -341,8 +341,8 @@ export const translations = {
           desc: "Line trouble at 2 am? Call us. Someone is always on duty.",
         },
         {
-          title: "No hidden charges",
-          desc: "The package price is what you're billed. Nothing extra added mid-month.",
+          title: "Free call minutes",
+          desc: "Every monthly package includes free call minutes: 50 to 300, depending on the plan.",
         },
         {
           title: "Connected in 24 hours",
