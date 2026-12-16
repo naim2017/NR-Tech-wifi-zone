@@ -90,7 +90,7 @@ export default function Footer() {
             © <span className="num-en">{year}</span> NR Tech Wifi Zone. {t.footer.rights}
           </p>
           <a
-            href="https://github.com/akram-hossain"
+            href="https://www.linkedin.com/in/nynakram/"
             target="_blank"
             rel="noopener noreferrer"
             className="num-en inline-flex items-center gap-1.5 text-white/60 transition hover:text-lime"
