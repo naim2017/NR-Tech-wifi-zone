@@ -12,8 +12,8 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden">
-      <div className="container-app grid items-center gap-12 pb-14 pt-6 md:pb-16 md:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-20">
-        <div className="lg:col-span-6">
+      <div className="container-app grid items-center gap-12 pb-14 pt-6 md:grid-cols-12 md:gap-6 md:pb-16 md:pt-10 lg:gap-10 lg:pb-20 lg:pt-14">
+        <div className="md:col-span-6">
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-app px-3.5 py-1.5 text-sm font-semibold">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
@@ -23,7 +23,7 @@ export default function Hero() {
           </span>
 
           {/* Each phrase stays on one line; lines only break between phrases */}
-          <h1 className="mt-6 text-[2.1rem] font-extrabold leading-[1.3] sm:text-5xl md:text-[3.4rem] lg:text-[3.1rem] xl:text-[3.9rem]">
+          <h1 className="mt-6 text-[2.1rem] font-extrabold leading-[1.3] sm:text-5xl md:text-[2.15rem] lg:text-[3.1rem] xl:text-[3.9rem]">
             <span className="block">
               <span className="whitespace-nowrap">{h.line1}</span> <span className="marker whitespace-nowrap">{h.line1Accent}</span>
             </span>
@@ -32,15 +32,15 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">{h.sub}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft md:text-base lg:text-lg">{h.sub}</p>
 
           <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-            <a href={`tel:${site.calls[0].tel}`} className="btn-primary !px-3 !py-3.5 text-[15px] sm:!px-7 sm:text-base">
+            <a href={`tel:${site.calls[0].tel}`} className="btn-primary !px-3 !py-3.5 text-[15px] sm:!px-7 sm:text-base md:!px-4 md:text-sm lg:!px-7 lg:text-base">
               <Phone className="h-5 w-5" />
               <span className="sm:hidden">{t.callNow}</span>
               <span className="hidden sm:inline">{h.cta1}</span>
             </a>
-            <Link href="/packages" className="btn-outline group !px-3 !py-3.5 text-[15px] sm:!px-7 sm:text-base">
+            <Link href="/packages" className="btn-outline group !px-3 !py-3.5 text-[15px] sm:!px-7 sm:text-base md:!px-4 md:text-sm lg:!px-7 lg:text-base">
               {h.cta2}
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -58,7 +58,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        <div className="relative lg:col-span-6">
+        <div className="relative md:col-span-6">
           <div className="relative overflow-hidden rounded-[28px] border-2 border-ink bg-lime p-3 shadow-hard-ink dark:border-lime dark:shadow-hard-brand sm:p-5">
             <div className="stripes-ink absolute inset-0 opacity-50" />
             <HeroArt className="relative w-full" />

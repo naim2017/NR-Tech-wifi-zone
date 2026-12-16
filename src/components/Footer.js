@@ -12,19 +12,19 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-ink pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-white/75 md:pb-0">
-      <div className="container-app relative grid gap-10 py-10 sm:grid-cols-2 md:py-16 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <Logo forceLight className="h-11" />
-          <p className="mt-5 max-w-sm leading-relaxed">{t.footer.about}</p>
-          <a href={site.selfCare} target="_blank" rel="noopener noreferrer" className="btn mt-6 border-2 border-white/20 !px-4 !py-2 text-sm text-white hover:border-lime hover:text-lime">
+      <div className="container-app relative grid gap-7 py-8 text-sm sm:grid-cols-2 md:grid-cols-[1.2fr_0.6fr_1fr_1.35fr] md:gap-6 md:py-10 lg:gap-10">
+        <div>
+          <Logo forceLight className="h-10" />
+          <p className="mt-3 max-w-sm leading-relaxed">{t.footer.about}</p>
+          <a href={site.selfCare} target="_blank" rel="noopener noreferrer" className="btn mt-4 border-2 border-white/20 !px-4 !py-2 text-sm text-white hover:border-lime hover:text-lime">
             <UserRound className="h-4 w-4" />
             {t.selfCare}
           </a>
         </div>
 
-        <div className="hidden md:block lg:col-span-2">
+        <div className="hidden md:block">
           <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-lime">{t.footer.links}</h3>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-3 space-y-1.5">
             {[
               ["/", t.nav.home],
               ["/packages", t.nav.packages],
@@ -40,9 +40,9 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="hidden md:block lg:col-span-3">
+        <div className="hidden md:block">
           <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-lime">{t.footer.services}</h3>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-3 space-y-1.5">
             {t.services.items.map((s) => (
               <li key={s.title}>
                 <Link href="/services" className="hover:text-white">
@@ -53,9 +53,9 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="lg:col-span-3">
+        <div>
           <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-lime">{t.footer.contact}</h3>
-          <ul className="mt-5 space-y-3.5">
+          <ul className="mt-3 space-y-2">
             {site.calls.map((c) => (
               <li key={c.tel}>
                 <a href={`tel:${c.tel}`} className="inline-flex items-center gap-2.5 hover:text-white">
@@ -85,7 +85,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-app flex flex-col gap-2 py-5 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-app flex flex-col gap-2 py-3.5 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <span className="num-en">{year}</span> NR Tech Wifi Zone. {t.footer.rights}
           </p>

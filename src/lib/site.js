@@ -1,5 +1,6 @@
 // One place for contact details, so every page shows the same numbers.
 export const site = {
+  owner: { bn: "নাঈম রহমান", en: "Naim Rahman" },
   name: "NR Tech Wifi Zone",
   calls: [
     { display: "01811-813192", tel: "01811813192" },

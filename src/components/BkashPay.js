@@ -24,8 +24,8 @@ export default function BkashPay() {
   return (
     <section id="payment" className="section">
       <div className="container-app">
-        <div className="grid overflow-hidden rounded-3xl border-2 border-app surface lg:grid-cols-2">
-          <div className="p-5 md:p-10 lg:p-12">
+        <div className="grid overflow-hidden rounded-3xl border-2 border-app surface md:grid-cols-2">
+          <div className="p-5 md:p-6 lg:p-12">
             <span className="tag">{p.tag}</span>
             <h2 className="heading mt-3">{p.title}</h2>
             <p className="sub-heading mt-3">{p.sub}</p>
@@ -35,7 +35,7 @@ export default function BkashPay() {
                 {p.numberLabel} · {p.merchant}
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-                <span className="num-display text-4xl font-extrabold tracking-wide md:text-5xl">{site.bkash}</span>
+                <span className="num-display text-4xl font-extrabold tracking-wide lg:text-5xl">{site.bkash}</span>
                 <button
                   type="button"
                   onClick={copy}

@@ -47,11 +47,11 @@ export default {
         bkash: "#E2136E",
       },
       fontFamily: {
-        sans: ["var(--font-jakarta)", "var(--font-hind)", "sans-serif"],
-        bn: ["var(--font-hind)", "sans-serif"],
-        en: ["var(--font-jakarta)", "sans-serif"],
-        display: ["var(--font-anek)", "var(--font-hind)", "sans-serif"],
-        cond: ["var(--font-barlow)", "var(--font-jakarta)", "sans-serif"],
+        sans: ['"Bangla Digits"', "var(--font-jakarta)", "var(--font-hind)", "sans-serif"],
+        bn: ['"Bangla Digits"', "var(--font-hind)", "sans-serif"],
+        en: ['"Bangla Digits"', "var(--font-jakarta)", "sans-serif"],
+        display: ['"Bangla Digits"', "var(--font-anek)", "var(--font-hind)", "sans-serif"],
+        cond: ['"Bangla Digits"', "var(--font-barlow)", "var(--font-jakarta)", "sans-serif"],
       },
       boxShadow: {
         soft: "0 12px 30px -14px rgba(0, 0, 0, 0.25)",
