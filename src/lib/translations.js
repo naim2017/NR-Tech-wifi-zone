@@ -29,7 +29,7 @@ export const translations = {
       cta2: "প্যাকেজ দেখুন",
       priceFrom: "মাসে মাত্র",
       priceFromUnit: "টাকা থেকে",
-      chips: ["২৪ ঘণ্টায় লাইন চালু", "কোনো চুক্তি নেই", "বিকাশে বিল"],
+      chips: ["ঝটপট সংযোগ", "কোনো ঝামেলা নেই", "মোবাইলেই পেমেন্ট দিন"],
       stats: [
         { value: "১০০০+", label: "গ্রাহক" },
         { value: "২০২৩", label: "থেকে সার্ভিস দিচ্ছি" },
@@ -278,7 +278,7 @@ export const translations = {
       cta2: "See packages",
       priceFrom: "From just",
       priceFromUnit: "tk a month",
-      chips: ["Line ready in 24 hours", "No contract", "Pay by bKash"],
+      chips: ["Quick connection", "No hassle", "Pay from your mobile"],
       stats: [
         { value: "1000+", label: "customers" },
         { value: "2023", label: "serving since" },
